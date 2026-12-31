@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ของขวัญปีใหม่ 2570 — จากเค้าถึงเธอ</title>
+  <meta name="description" content="ของขวัญปีใหม่ 2570 สำหรับเธอค้าบ ตั้งแต่วันที่ 14 ตุลาคม 2567" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Mali:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Global Celebration Canvas (Fireworks & Hearts) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden YouTube Player Container (plays Best Year - fellow fellow from chorus on hosted site) -->
+  <div id="yt-audio-wrap" class="yt-audio-wrap" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Built-in Romantic Chorus Audio Fallback (always plays clearly offline or in preview) -->
+  <audio id="fallback-bgm" src="./audio/love-chorus.mp3" loop playsinline preload="auto"></audio>
+
+  <!-- Persistent Music Control Pill (visible from the very first screen!) -->
+  <button id="music-toggle" class="music-pill music-pill--floating" type="button" aria-label="เปิดหรือปิดเพลง Best Year">
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="music-label">แตะเปิดเพลง Best Year 🎵</span>
+  </button>
+
+  <!-- =========================================================
+       STAGE 1: SKY LANTERNS & SCRAPBOOK PIN LOCK SCREEN
+  ========================================================== -->
+  <section id="stage-lock" class="stage stage--active" aria-label="หน้าปลดล็อกรหัสผ่าน">
+    <canvas id="lantern-canvas" aria-hidden="true"></canvas>
+
+    <div class="lock-shell">
+      <div class="scrapbook-collage" aria-hidden="true">
+        <div class="party-hat-sticker">
+          <svg viewBox="0 0 64 72" width="44" height="50" fill="none">
+            <circle cx="32" cy="8" r="6" fill="#f7c873" />
+            <path d="M32 13L11 63C24 68 40 68 53 63L32 13Z" fill="#f5e6d3" stroke="#d9857e" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M24 32L44 40" stroke="#e48a94" stroke-width="5" stroke-linecap="round" />
+            <path d="M18 47L48 56" stroke="#8eb9d4" stroke-width="5" stroke-linecap="round" />
+            <path d="M28 22L38 26" stroke="#f2b866" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="cutout-row">
+          <span class="cutout-tile cutout-cream tilt-l1">1</span>
+          <span class="cutout-tile cutout-kraft tilt-r1">4</span>
+          <span class="cutout-dot">♥</span>
+          <span class="cutout-tile cutout-blush tilt-l2">1</span>
+          <span class="cutout-tile cutout-blue tilt-r2">0</span>
+        </div>
+        <div class="cutout-subtag">★ OUR STORY 2570 ★</div>
+      </div>
+
+      <header class="lock-header">
+        <h1 class="lock-title">ความลับของเค้ากับเธอ</h1>
+        <p class="lock-subtitle">กดรหัสวันครบรอบเรา 4 หลักก่อนน้า</p>
+      </header>
+
+      <div id="pin-dots" class="pin-dots" role="status" aria-live="polite" aria-label="สถานะการใส่รหัส">
+        <span class="pin-dot" data-index="0"></span>
+        <span class="pin-dot" data-index="1"></span>
+        <span class="pin-dot" data-index="2"></span>
+        <span class="pin-dot" data-index="3"></span>
+      </div>
+
+      <p id="pin-feedback" class="pin-feedback" aria-live="polite">
+        ใบ้ให้: วันกับเดือนที่เราคบกันไง
+      </p>
+
+      <div class="keypad" role="group" aria-label="แป้นกดตัวเลข">
+        <button class="key-btn" type="button" data-key="1">1</button>
+        <button class="key-btn" type="button" data-key="2">2</button>
+        <button class="key-btn" type="button" data-key="3">3</button>
+        <button class="key-btn" type="button" data-key="4">4</button>
+        <button class="key-btn" type="button" data-key="5">5</button>
+        <button class="key-btn" type="button" data-key="6">6</button>
+        <button class="key-btn" type="button" data-key="7">7</button>
+        <button class="key-btn" type="button" data-key="8">8</button>
+        <button class="key-btn" type="button" data-key="9">9</button>
+        <button class="key-btn key-btn--soft" type="button" id="pin-hint-btn" aria-label="ดูคำใบ้">💡</button>
+        <button class="key-btn" type="button" data-key="0">0</button>
+        <button class="key-btn key-btn--soft" type="button" id="pin-del-btn" aria-label="ลบตัวเลข">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: STARRY PASTEL CHAT SEQUENCE
+  ========================================================== -->
+  <section id="stage-chat" class="stage" aria-label="ข้อความจากเค้าถึงเธอ">
+    <div class="starry-pattern" aria-hidden="true"></div>
+
+    <div class="chat-shell">
+      <header class="chat-topbar">
+        <div class="chat-identity">
+          <div class="chat-avatar" aria-hidden="true">🐢</div>
+          <div>
+            <div class="chat-name">จากเค้าถึงเธอ</div>
+            <div class="chat-status">
+              <span class="online-dot"></span> กำลังพิมพ์หาเธอ...
+            </div>
+          </div>
+        </div>
+        <button id="skip-chat-btn" class="chat-skip" type="button">ข้าม ›</button>
+      </header>
+
+      <div id="chat-feed" class="chat-feed" aria-live="polite"></div>
+
+      <div id="chat-reply-bar" class="chat-reply-bar hidden">
+        <button class="reply-choice" type="button" data-reply="พร้อมแล้วว ไหนดูซิ 💗">
+          พร้อมแล้วว ไหนดูซิ 💗
+        </button>
+        <button class="reply-choice reply-choice--alt" type="button" data-reply="ขอดูก่อน เดี๋ยวหายงอน 🥺">
+          ขอดูก่อน เดี๋ยวหายงอน 🥺
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: PAGE-BY-PAGE INTERACTIVE STORYBOOK (7 PAGES)
+  ========================================================== -->
+  <main id="stage-main" class="stage" aria-label="สมุดความทรงจำปีใหม่ 2570 แบบทีละหน้า">
+    <div class="deck-app" id="deck-app">
+      <!-- Top Bar: Progress Dots -->
+      <header class="deck-topbar">
+        <div class="deck-progress-wrap">
+          <span id="page-counter" class="page-counter tabular-num">หน้า 1 / 8</span>
+          <div id="page-dots" class="page-dots" role="tablist" aria-label="เลือกหน้า"></div>
+        </div>
+      </header>
+
+      <!-- Viewport for Active Story Page -->
+      <div class="deck-viewport">
+
+        <!-- PAGE 1: CUTE TURTLE COVER & LIVE LOVE COUNTER -->
+        <article class="story-page story-page--active" data-page="0">
+          <div class="page-card hero-card">
+            <div class="hero-turtle-stage" aria-hidden="true">
+              <span class="spark-float sp-1">✦</span>
+              <span class="spark-float sp-2">♥</span>
+              <span class="spark-float sp-3">✦</span>
+              <div class="turtle-aura"></div>
+              <img class="turtle-mascot" src="./images/turtle-cover.jpg" alt="น้องเต่าน่ารักถือหัวใจ" />
+            </div>
+
+            <p class="english-script">✦ Happy New Year 2027 ✦</p>
+            <h2 class="chapter-hero-title">สวัสดีปีใหม่นะเธอค้าบ</h2>
+            <p class="chapter-hero-lead">
+              ขอบคุณที่ผ่านกันมาอีกปีนะเธอ ถึงเค้าจะดื้อบ้าง ทำให้งอนบ้าง
+              แต่ที่มีเธออยู่ข้าง ๆ คือดีที่สุดในชีวิตเค้าแล้ว 🤍
+            </p>
+
+            <div class="counter-card">
+              <div class="counter-label">เราคบกันมาตั้งแต่วันที่ 14 ต.ค. 2567</div>
+              <div class="counter-big">
+                <span id="days-total" class="tabular-num">0</span>
+                <span class="counter-unit">วัน</span>
+              </div>
+              <div id="ymd-breakdown" class="counter-ymd">กำลังนับวันของเรา...</div>
+
+              <div class="counter-clock">
+                <div class="clock-box">
+                  <span id="clock-hours" class="clock-num tabular-num">00</span>
+                  <span class="clock-lbl">ชั่วโมง</span>
+                </div>
+                <span class="clock-sep">:</span>
+                <div class="clock-box">
+                  <span id="clock-mins" class="clock-num tabular-num">00</span>
+                  <span class="clock-lbl">นาที</span>
+                </div>
+                <span class="clock-sep">:</span>
+                <div class="clock-box">
+                  <span id="clock-secs" class="clock-num tabular-num">00</span>
+                  <span class="clock-lbl">วินาที</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 2: 10 COUPLE PHOTOS INTERACTIVE POLAROID DECK -->
+        <article class="story-page" data-page="1">
+          <div class="page-card photo-page-card">
+            <div class="chapter-kicker">ความทรงจำของเรา 10 รูป</div>
+            <h2 class="chapter-title">โพลารอยด์ตลอดปีที่ผ่านมา</h2>
+            <p class="chapter-desc">แตะที่รูปเพื่อพลิกดูข้อความหลังรูป หรือกดเลื่อนดูครบ 10 รูปน้า ↻</p>
+
+            <div class="polaroid-stage">
+              <button id="polaroid-deck-card" class="polaroid-spotlight" type="button" aria-label="แตะเพื่อพลิกรูปโพลารอยด์">
+                <div class="polaroid-inner">
+                  <div class="polaroid-face polaroid-front">
+                    <div class="mini-tape tape-a"></div>
+                    <div class="polaroid-frame-portrait">
+                      <img id="polaroid-img" src="./images/couple-2.jpg" alt="รูปความทรงจำของเรา" />
+                      <span id="polaroid-badge" class="polaroid-index-badge tabular-num">1 / 10</span>
+                    </div>
+                    <div id="polaroid-caption" class="polaroid-caption">ชอบเวลาเห็นเธอยิ้มแบบนี้ 🤍</div>
+                  </div>
+                  <div class="polaroid-face polaroid-back">
+                    <span id="polaroid-back-num" class="back-num">PHOTO 01 / 10</span>
+                    <p id="polaroid-back-note">อยู่กับเธอแล้วโคตรสบายใจเลยนะ แค่เห็นเธอยิ้มวันไหนเหนื่อย ๆ ก็หายหมดเลย</p>
+                    <span class="back-sign">— แตะอีกครั้งเพื่อพลิกกลับ ↻</span>
+                  </div>
+                </div>
+              </button>
+
+              <div class="photo-controls">
+                <button id="photo-prev" class="photo-nav-btn" type="button" aria-label="รูปก่อนหน้า">‹ ก่อนหน้า</button>
+                <button id="photo-flip-btn" class="photo-flip-pill" type="button">พลิกหลังรูป ↻</button>
+                <button id="photo-next" class="photo-nav-btn" type="button" aria-label="รูปถัดไป">รูปถัดไป ›</button>
+              </div>
+
+              <div id="photo-thumbs" class="photo-thumbs" aria-label="เลือกดูรูปทั้ง 10 ใบ"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 3: JAR OF GRATITUDE & APOLOGIES -->
+        <article class="story-page" data-page="2">
+          <div class="page-card">
+            <div class="chapter-kicker">ความในใจที่อยากบอกเธอ</div>
+            <h2 class="chapter-title">โหลแก้วคำขอบคุณ &amp; คำขอโทษ</h2>
+            <p class="chapter-desc">แตะที่โหลแก้วหยิบกระดาษขึ้นมาอ่านทีละใบนะ</p>
+
+            <div class="jar-stage">
+              <button id="jar-button" class="jar-button" type="button" aria-label="แตะเพื่อหยิบกระดาษจากโหล">
+                <svg class="jar-svg" viewBox="0 0 180 215" width="142" height="168" fill="none">
+                  <rect x="52" y="14" width="76" height="20" rx="6" fill="#c79a6b" stroke="#8a623f" stroke-width="2.5"/>
+                  <rect x="44" y="30" width="92" height="14" rx="7" fill="#e8d6c0" stroke="#9e7b5c" stroke-width="2.5"/>
+                  <path d="M50 42C68 46 112 46 130 42" stroke="#d97b8d" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M88 44C76 34 65 44 74 52C80 56 87 49 90 45Z" fill="#e593a3" stroke="#b95c6f" stroke-width="2"/>
+                  <path d="M92 44C104 34 115 44 106 52C100 56 93 49 90 45Z" fill="#e593a3" stroke="#b95c6f" stroke-width="2"/>
+                  <path d="M48 44H132L144 64C148 71 150 79 150 88V176C150 192 137 204 121 204H59C43 204 30 192 30 176V88C30 79 32 71 36 64L48 44Z" fill="rgba(255,255,255,0.68)" stroke="#a3b5c4" stroke-width="3"/>
+                  <path d="M44 78V172" stroke="rgba(255,255,255,0.9)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M52 64L47 72" stroke="rgba(255,255,255,0.85)" stroke-width="4" stroke-linecap="round"/>
+                  <g class="jar-contents">
+                    <rect x="48" y="154" width="28" height="22" rx="5" transform="rotate(-12 48 154)" fill="#f7c9d2" stroke="#d98797" stroke-width="1.5"/>
+                    <rect x="80" y="160" width="30" height="22" rx="5" transform="rotate(8 80 160)" fill="#fce3a6" stroke="#d6ad5e" stroke-width="1.5"/>
+                    <rect x="108" y="148" width="26" height="22" rx="5" transform="rotate(-8 108 148)" fill="#c9e2f2" stroke="#85b0cc" stroke-width="1.5"/>
+                    <rect x="64" y="130" width="28" height="22" rx="5" transform="rotate(14 64 130)" fill="#d6ead8" stroke="#8ab590" stroke-width="1.5"/>
+                    <rect x="96" y="124" width="28" height="22" rx="5" transform="rotate(-16 96 124)" fill="#f8d8c2" stroke="#d69c77" stroke-width="1.5"/>
+                    <path d="M62 106C62 101 68 98 72 103C76 98 82 101 82 106C82 113 72 119 72 119C72 119 62 113 62 106Z" fill="#e67e92"/>
+                    <path d="M104 98C104 94 109 92 112 96C115 92 120 94 120 98C120 104 112 109 112 109C112 109 104 104 104 98Z" fill="#f0b65e"/>
+                    <text x="86" y="126" font-size="14" fill="#c98057">★</text>
+                    <text x="51" y="136" font-size="12" fill="#d97b8d">★</text>
+                  </g>
+                </svg>
+                <span class="jar-tap-badge">แตะที่โหลเพื่อหยิบกระดาษ ✨</span>
+              </button>
+
+              <div id="jar-note-card" class="jar-note-card">
+                <div class="jar-note-top">
+                  <span id="jar-note-tag" class="jar-note-tag">คำขอบคุณ &amp; คำขอโทษ</span>
+                  <span id="jar-progress" class="jar-progress">0 / 7 ใบ</span>
+                </div>
+                <p id="jar-note-text" class="jar-note-text">
+                  ลองแตะโหลข้างบนดูสิ เค้าพับข้อความใส่ไว้ให้เธอตั้ง 7 ใบแน่ะ 🥺
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 4: 2027 LOVE COUPONS -->
+        <article class="story-page" data-page="3">
+          <div class="page-card">
+            <div class="chapter-kicker">ให้เธอคนเดียวเลยนะ</div>
+            <h2 class="chapter-title">คูปองแฟนปี 2570</h2>
+            <p class="chapter-desc">กดเก็บไว้ใช้กับเค้าได้ตลอดปีเลยน้า</p>
+
+            <div class="coupon-list">
+              <button class="coupon-ticket coupon-rose" type="button" data-coupon="1">
+                <div class="coupon-left">
+                  <span class="coupon-emoji">👑</span>
+                  <div>
+                    <div class="coupon-title">ตามใจเธอ 1 วันเต็ม</div>
+                    <div class="coupon-sub">วันนี้เธอสั่งมาได้เลย อยากกินไรไปไหน เค้าพาไปหมด</div>
+                  </div>
+                </div>
+                <div class="coupon-stub">
+                  <span class="coupon-action">กดเก็บ</span>
+                  <span class="coupon-stamp">เก็บแล้ว ♥</span>
+                </div>
+              </button>
+
+              <button class="coupon-ticket coupon-butter" type="button" data-coupon="2">
+                <div class="coupon-left">
+                  <span class="coupon-emoji">🥺</span>
+                  <div>
+                    <div class="coupon-title">ง้อทันที ห้ามเถียง</div>
+                    <div class="coupon-sub">งอนเมื่อไหร่ยื่นใบนี้มาเลย เค้ายอมแพ้ทันที พร้อมง้อสุด ๆ</div>
+                  </div>
+                </div>
+                <div class="coupon-stub">
+                  <span class="coupon-action">กดเก็บ</span>
+                  <span class="coupon-stamp">เก็บแล้ว ♥</span>
+                </div>
+              </button>
+
+              <button class="coupon-ticket coupon-sky" type="button" data-coupon="3">
+                <div class="coupon-left">
+                  <span class="coupon-emoji">🍜</span>
+                  <div>
+                    <div class="coupon-title">พาไปกินของอร่อย</div>
+                    <div class="coupon-sub">อยากกินร้านไหนส่งมาได้เลย เดี๋ยวเค้าพาไปกิน!</div>
+                  </div>
+                </div>
+                <div class="coupon-stub">
+                  <span class="coupon-action">กดเก็บ</span>
+                  <span class="coupon-stamp">เก็บแล้ว ♥</span>
+                </div>
+              </button>
+
+              <button class="coupon-ticket coupon-sage" type="button" data-coupon="4">
+                <div class="coupon-left">
+                  <span class="coupon-emoji">🤍</span>
+                  <div>
+                    <div class="coupon-title">กอดฟรีไม่จำกัด</div>
+                    <div class="coupon-sub">เหนื่อยเมื่อไหร่มาให้เค้ากอดได้เลยนะ ใช้ได้ทุกวัน</div>
+                  </div>
+                </div>
+                <div class="coupon-stub">
+                  <span class="coupon-action">กดเก็บ</span>
+                  <span class="coupon-stamp">เก็บแล้ว ♥</span>
+                </div>
+              </button>
+            </div>
+            <p id="coupon-status" class="coupon-status">เก็บคูปองแล้ว 0 / 4 ใบ</p>
+          </div>
+        </article>
+
+        <!-- PAGE 5: PLAYFUL "STAY TOGETHER?" QUESTION -->
+        <article class="story-page" data-page="4">
+          <div class="page-card question-card">
+            <div class="chapter-kicker">ถามหน่อยดิเธอ</div>
+            <h2 class="question-heading">ปี 2570 นี้...<br />อยู่ด้วยกันต่ออีกปีนะเธอ?</h2>
+            <p id="question-plea" class="question-plea">ห้ามกดไม่เอานะ เค้าตั้งใจทำให้เธอเลยนะ 🥺</p>
+
+            <div id="question-playground" class="question-playground">
+              <button id="yes-btn" class="btn-yes" type="button">อยู่ด้วยกันแน่นอน ❤️</button>
+              <button id="no-btn" class="btn-no" type="button">ไม่เอา 😜</button>
+            </div>
+
+            <div id="question-success" class="question-success hidden">
+              <div class="promise-badge">🤙 สัญญาแล้วนะ!</div>
+              <h3>เย้! อยู่ด้วยกันไปอีกยาว ๆ เลยนะเธอค้าบ ❤️</h3>
+              <p>ปีหน้าก็อยู่กวนกันแล้วก็จับมือกันไปแบบนี้เรื่อย ๆ เลยนะ</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 6: WAX-SEALED NEW YEAR 2570 ENVELOPE LETTER -->
+        <article class="story-page" data-page="5">
+          <div class="page-card letter-page-card">
+            <div class="chapter-kicker">จดหมายปิดท้ายปี</div>
+            <h2 class="chapter-title">ซองจดหมายถึงเธอ</h2>
+            <p id="letter-hint" class="chapter-desc">แตะที่ตราหัวใจเพื่อเปิดซองอ่านน้า 💌</p>
+
+            <div class="envelope-wrap">
+              <button id="envelope-trigger" class="envelope-box" type="button" aria-expanded="false" aria-label="เปิดซองจดหมายปีใหม่">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                  <div class="wax-seal"><span>14·10</span></div>
+                  <div class="envelope-to">ถึงเธอค้าบ 🤍</div>
+                </div>
+              </button>
+
+              <div id="letter-paper" class="letter-paper hidden" aria-label="ข้อความจดหมายปีใหม่">
+                <div class="letter-date">31 ธันวาคม 2569 → 2570</div>
+                <h3 class="letter-salutation">ถึงเธอค้าบ,</h3>
+                <p>
+                  แป๊บเดียวเราก็อยู่ด้วยกันมาตั้งแต่วันที่ 14 ตุลาคม 2567 จนจะข้ามไปปีใหม่ 2570 แล้วนะ
+                  ขอบคุณเธอมาก ๆ เลยนะที่ผ่านอีกปีมาด้วยกัน
+                </p>
+                <p>
+                  เค้าอยากขอโทษเธอจริง ๆ นะ ที่บางทีเค้าก็ดื้อ พูดไม่คิด หรือทำให้เธอต้องโกรธต้องงอนบ้าง
+                  เค้ารู้ว่าเค้าอาจจะยังทำได้ไม่ดีพอในบางเรื่อง แต่เค้าตั้งใจอยากดูแลเธอให้ดีกว่าเดิมทุกวันนะ
+                </p>
+                <p>
+                  ปี 2570 นี้ เค้าขอให้เธอมีแต่ความสุข ยิ้มเยอะ ๆ ไม่ต้องเจอเรื่องให้เครียดหรือเหนื่อยใจนะ
+                  วันไหนไม่ไหวก็ทักมาหาเค้า มาให้เค้ากอดได้ตลอดเลย
+                </p>
+                <p class="letter-highlight">
+                  ขอบคุณที่เข้ามาอยู่ในชีวิตเค้านะ เค้ารักเธอที่สุดเลยจริง ๆ ❤️
+                </p>
+                <div class="letter-closing">
+                  รักเธอมาก ๆ นะ<br />
+                  <span>— จากเค้าเอง 💌</span>
+                </div>
+                <button id="close-letter-btn" class="close-letter-btn" type="button">พับเก็บใส่ซอง</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 7: FULL-SCREEN SKY LANTERN WISH FINALE -->
+        <article class="story-page story-page--dark" data-page="6">
+          <div class="page-card lantern-finale">
+            <canvas id="wish-canvas" aria-hidden="true"></canvas>
+            <div class="finale-overlay">
+              <p class="english-script finale-script">Make a Wish for 2027</p>
+              <h2 class="finale-title">มาปล่อยโคมอธิษฐานด้วยกันนะ</h2>
+              <p class="finale-desc">แตะบนท้องฟ้าหรือกดปุ่มข้างล่าง เพื่อปล่อยโคมขึ้นฟ้าได้เลย</p>
+              <div id="wish-toast" class="wish-toast">✨ ขอให้ปี 2570 ใจดีกับเค้ากับเธอนะ</div>
+              <button id="release-lantern-btn" class="finale-btn" type="button">
+                🏮 ปล่อยโคมลอยขึ้นฟ้า (<span id="lantern-count">1</span>)
+              </button>
+              <p class="finale-next-hint">ปล่อยโคมเสร็จแล้วกด "หน้าถัดไป ›" ข้างล่างน้า</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAGE 8: CUTE PLAYFUL ENDING PAGE (หมดแล้วเหรอ... จบแล้ววว!) -->
+        <article class="story-page" data-page="7">
+          <div class="page-card ending-card">
+            <div class="ending-turtle-wrap" aria-hidden="true">
+              <span class="spark-float sp-1">♥</span>
+              <span class="spark-float sp-2">✦</span>
+              <div class="turtle-aura"></div>
+              <img class="turtle-mascot ending-turtle" src="./images/turtle-cover.jpg" alt="น้องเต่าบ๊ายบาย" />
+            </div>
+
+            <div class="chapter-kicker">✦ THE END ✦</div>
+            <h2 class="ending-title">หมดแล้วเหรอ... จบแล้ววว! 😜</h2>
+            <p class="ending-sub">
+              กดหาไรอีก ไม่มีหน้าต่อไปแล้วค้าบบบ 555<br />
+              แต่เรื่องของเค้ากับเธอยังไม่จบนะ<br />
+              ปี 2570 มาอยู่กวนกันแล้วก็รักกันไปอีกนาน ๆ เลยน้า 🤍
+            </p>
+
+            <button id="final-hug-btn" class="ending-hug-btn" type="button">
+              กดรับกอดปิดท้าย 🫂❤️
+            </button>
+
+            <div id="final-hug-reply" class="ending-hug-reply hidden">
+              <strong>กอดแน่น ๆ เลยนะเธอค้าบ 🤍</strong>
+              <span>แคปหน้านี้ส่งมาหาเค้าด้วยนะ เดี๋ยวมีกอดจริงแถมให้!</span>
+            </div>
+
+            <button id="replay-btn" class="ending-replay-link" type="button">
+              กลับไปดูใหม่ตั้งแต่หน้าแรก ↺
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Fixed Bottom Page Navigation Bar -->
+      <nav class="deck-bottombar" aria-label="เปลี่ยนหน้าสมุดความทรงจำ">
+        <button id="btn-prev-page" class="nav-btn nav-btn--ghost" type="button">‹ ย้อนกลับ</button>
+        <button id="btn-next-page" class="nav-btn nav-btn--primary" type="button">หน้าถัดไป ›</button>
+      </nav>
+    </div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
